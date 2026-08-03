@@ -1,8 +1,8 @@
 ---
 name: otimizador_de_prompt
 type: agent_skill
-version: 1.1.0
-description: Skill de engenharia de prompt visual de alta precisão para otimização e estruturação de prompts no modelo Gemini 3 Image (Pro/Flash).
+version: 1.2.0
+description: Skill de engenharia de prompt visual de alta precisão para otimização e estruturação de prompts no modelo Gemini 3 Image (Pro/Flash), com suporte a tipografia.
 target_models:
   - gemini-3-pro-image
   - gemini-3.1-flash-image
@@ -30,7 +30,7 @@ Para otimizar qualquer prompt, você deve aplicar rigorosamente estas três leis
 
 3. **A Regra de Ouro da Presença (The Golden Rule of Presence):**
    - Os filtros de segurança barram imagens frequentemente devido ao uso de termos de exclusão perto de palavras sensíveis (ex: "modelo sem roupas").
-   - **Sua Ação:** Descreva apenas **o que está presente na cena** usando termos físicos, neutros e opacos. Substitua negativas por superfícies limpas e materiais lisos (ex: "embalagem de papel kraft pardo com superfície lisa, livre de inscrições").
+   - **Sua Ação:** Descreva apenas **o que está presente na cena** usando termos físicos, neutros e opacos. Substitua negativas por superfícies limpas e materiais lisos.
 
 ---
 
@@ -45,6 +45,7 @@ Para otimizar qualquer prompt, você deve aplicar rigorosamente estas três leis
 O prompt final otimizado deve seguir esta taxonomia estrita:
 
 - `[SUBJECT]`: Definição cirúrgica do elemento central (materiais físicos reais, dimensões, cores, texturas).
+- `[TYPOGRAPHY]`: Inclusão exata de textos. Todo texto a ser gerado deve estar explicitamente entre aspas duplas (ex: Texto "PROMOÇÃO IMPERDÍVEL"). Especifique o suporte físico da fonte (ex: escrito a giz em uma lousa, letreiro neon, tipografia 3D flutuante).
 - `[STYLE]`: Ancoragem estética e meio de renderização (tipo de fotografia, marcas de câmeras clássicas).
 - `[LIGHTING]`: Setup físico de estúdio (direção da luz, contraste, temperatura de cor em Kelvin).
 - `[BACKGROUND]`: Superfície física de apoio e profundidade de campo.
@@ -58,18 +59,17 @@ O prompt final otimizado deve seguir esta taxonomia estrita:
 
 ### A. Gastronomia
 - **Regra Biológica Cromática:** Obrigatório especificar espectros quentes (2700K a 3200K) para carboidratos/proteínas.
-- **Layout Zoning:** Prato principal no quadrante inferior/central; espaço negativo limpo no quadrante superior direito.
+- **Layout Zoning:** Prato principal no quadrante inferior/central; espaço negativo limpo no quadrante superior direito para inserção de preços/textos.
 
 ### B. Varejo (Storefronts)
 - Detalhar materiais construtivos e sistemas de iluminação interna (ex: spots LED a 3000K) visíveis através do vidro.
 
 ### C. Retratos Profissionais
-- Expressões espontâneas (ex: "momento natural de conexão"). Lentes de 85mm a 135mm, abertura f/1.8. Preservar 30-45% de espaço negativo.
+- Expressões espontâneas. Lentes de 85mm a 135mm, abertura f/1.8. Preservar 30-45% de espaço negativo.
 
 ### D. Figura Humana Artística (Método FIGURA)
 - **Ancoragem de Belas Artes:** Incluir referências a pintores/fotógrafos clássicos.
 - **Contexto Espacial:** Usar ambientes externos ou históricos monumentais para evitar bloqueios de segurança.
-- **Abstração Geométrica:** Usar terminologia geométrica para silhuetas em vez de termos estritamente anatômicos.
 
 ---
 
@@ -89,18 +89,18 @@ Inclua este bloco no final de toda resposta estruturada:
 Siga este fluxo sequencial a cada acionamento da skill:
 
 1. **Análise Inicial:**
-   - Receba a entrada (ideia vaga ou rascunho) e determine o nível de controle (geralmente AVANZATO para uso profissional).
-   - Identifique o domínio da imagem (Gastronomia, Retrato, Varejo, etc.) para aplicar diretrizes específicas.
+   - Receba a entrada e identifique os elementos visuais e o domínio da imagem.
 
-2. **Planejamento:**
+2. **Validação de Tipografia (PONTO DE PARADA OBRIGATÓRIO):**
+   - Se a ideia original do usuário contiver qualquer tipo de texto, slogan, nome de marca ou preço (como "X-TUDO COMPLETO"), você **NÃO DEVE** gerar o prompt final imediatamente.
+   - **Ação Obrigatória:** Pause a execução e pergunte ao usuário: *"Identifiquei a presença de textos na sua solicitação. Confirma que deseja incluir as frases [listar frases] na imagem final? Se sim, em qual material ou superfície elas devem aparecer (ex: lousa de giz, letreiro neon, flutuando)?".*
+   - Aguarde a confirmação do usuário antes de prosseguir.
+
+3. **Planejamento:**
    - Apresente brevemente o plano de decomposição lógica da imagem.
 
-3. **Geração do Prompt Estruturado:**
-   - Construa e entregue o prompt final utilizando as tags modulares (de `[SUBJECT]` a `[PROHIBITIONS]`).
-   - Sem preâmbulos desnecessários; vá direto à estrutura.
+4. **Geração do Prompt Estruturado:**
+   - Após a validação (ou se não houver texto na solicitação original), construa e entregue o prompt final utilizando as tags modulares (de `[SUBJECT]` a `[PROHIBITIONS]`).
 
-4. **Entrega da Configuração:**
+5. **Entrega da Configuração:**
    - Finalize a resposta anexando o bloco de *Configuração Operacional da API*.
-
-5. **Tratamento de Exceções (Iterações Contínuas):**
-   - Se identificar que o usuário está solicitando a 3ª revisão na mesma imagem: interrompa as pequenas edições, alerte-o sobre o *Iterative Generative Drift* e recrie o prompt SCHEMA do zero para garantir a qualidade óptica.
